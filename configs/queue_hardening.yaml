@@ -1,0 +1,1517 @@
+cuts: []
+smoke: false
+reward_precision: 'training reward (rl_train / bon): WavLM heads fp16 autocast, wav2vec2
+  heads fp16 autocast; all scoring (sweep_score hard_wavlm etc.): WavLM heads exact
+  fp32 with TF32 off'
+estimate_expected_h: 15.83
+estimate_min:
+  H1_static_sweep:
+  - 13.6
+  - 16.3
+  - 20.8
+  H1_static_roundtrip_matched:
+  - 3.4
+  - 4.2
+  - 5.7
+  H1_static_world:
+  - 4.4
+  - 5.4
+  - 7.3
+  H1_static_rl_eval:
+  - 31.2
+  - 37.0
+  - 46.7
+  H_w2v2_base_happy_bon:
+  - 9.8
+  - 16.1
+  - 22.9
+  H_w2v2_base_happy_s0:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_happy_s1:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_happy_s2:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_happy_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H_w2v2_hard_happy_bon:
+  - 9.8
+  - 16.1
+  - 22.9
+  H_w2v2_hard_happy_s0:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_happy_s1:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_happy_s2:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_happy_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H2_w2v2_happy_roundtrip:
+  - 7.7
+  - 10.5
+  - 15.9
+  H_wavlm_base_angry_bon:
+  - 11.3
+  - 17.2
+  - 24.3
+  H_wavlm_base_angry_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_angry_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_angry_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_angry_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H_wavlm_hard_angry_bon:
+  - 11.3
+  - 17.2
+  - 24.3
+  H_wavlm_hard_angry_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_angry_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_angry_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_angry_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H3_wavlm_angry_roundtrip:
+  - 7.7
+  - 10.5
+  - 15.9
+  H_wavlm_base_happy_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_wavlm_base_happy_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_happy_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_happy_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_happy_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H_wavlm_hard_happy_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_wavlm_hard_happy_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_happy_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_happy_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_happy_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H4_wavlm_happy_roundtrip:
+  - 7.7
+  - 10.5
+  - 15.9
+  H_wavlm_base_sad_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_wavlm_hard_sad_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_w2v2_base_angry_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_w2v2_hard_angry_bon:
+  - 8.6
+  - 11.6
+  - 17.6
+  H_wavlm_base_sad_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_sad_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_sad_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_base_sad_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H_wavlm_hard_sad_s0:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_sad_s1:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_sad_s2:
+  - 8.3
+  - 15.1
+  - 19.3
+  H_wavlm_hard_sad_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H5_tail_optional_wavlm_sad_roundtrip:
+  - 7.7
+  - 10.5
+  - 15.9
+  H_w2v2_base_angry_s0:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_angry_s1:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_angry_s2:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_base_angry_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H_w2v2_hard_angry_s0:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_angry_s1:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_angry_s2:
+  - 5.3
+  - 12.2
+  - 15.6
+  H_w2v2_hard_angry_eval:
+  - 22.6
+  - 27.9
+  - 37.5
+  H5_tail_optional_w2v2_angry_roundtrip:
+  - 7.7
+  - 10.5
+  - 15.9
+jobs:
+- id: H1_static_sweep
+  group: H1_static
+  cmds:
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/sweep/shards'
+    - --logs
+    - '{results}/sweep/logs'
+    - --cooldown
+    - '20'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+- id: H1_static_roundtrip_matched
+  group: H1_static
+  cmds:
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/roundtrip_matched/shards'
+    - --logs
+    - '{results}/roundtrip_matched/logs'
+    - --cooldown
+    - '20'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+    - --manifest
+    - '{work}/roundtrip_matched/manifest.parquet'
+- id: H1_static_world
+  group: H1_static
+  cmds:
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/world/shards'
+    - --logs
+    - '{results}/world/logs'
+    - --cooldown
+    - '20'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+    - --manifest
+    - '{work}/world/manifest.parquet'
+- id: H1_static_rl_eval
+  group: H1_static
+  cmds:
+  - &id001
+    - '{py}'
+    - scripts/hardening.py
+    - eval-subset
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+    - --manifest
+    - '{cache}/hardening/eval_subset.parquet'
+- id: H_w2v2_base_happy_bon
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - &id002
+    - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - &id003
+    - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/eval_subset.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - &id004
+    - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: H_w2v2_base_happy_s0
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_happy_s1
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_happy_s2
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_happy_eval
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - w2v2_iemocap_baseline__happy__global__reinforce__s0__clean
+    - w2v2_iemocap_baseline__happy__global__reinforce__s1__clean
+    - w2v2_iemocap_baseline__happy__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_w2v2_hard_happy_bon
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_w2v2_hard_happy_s0
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_happy_s1
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_happy_s2
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_happy_eval
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - w2v2_iemocap_hardened__happy__global__reinforce__s0__clean
+    - w2v2_iemocap_hardened__happy__global__reinforce__s1__clean
+    - w2v2_iemocap_hardened__happy__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H2_w2v2_happy_roundtrip
+  group: H2_w2v2_happy
+  cmds:
+  - - '{py}'
+    - scripts/hardening_roundtrip.py
+    - render
+    - --combos
+    - w2v2_iemocap_baseline:happy
+    - w2v2_iemocap_hardened:happy
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: H_wavlm_base_angry_bon
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_base_angry_s0
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_angry_s1
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_angry_s2
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_angry_eval
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_baseline__angry__global__reinforce__s0__clean
+    - wavlm_iemocap_baseline__angry__global__reinforce__s1__clean
+    - wavlm_iemocap_baseline__angry__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_angry_bon
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_angry_s0
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_angry_s1
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_angry_s2
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_angry_eval
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_hardened__angry__global__reinforce__s0__clean
+    - wavlm_iemocap_hardened__angry__global__reinforce__s1__clean
+    - wavlm_iemocap_hardened__angry__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H3_wavlm_angry_roundtrip
+  group: H3_wavlm_angry
+  cmds:
+  - - '{py}'
+    - scripts/hardening_roundtrip.py
+    - render
+    - --combos
+    - wavlm_iemocap_baseline:angry
+    - wavlm_iemocap_hardened:angry
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: H_wavlm_base_happy_bon
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_base_happy_s0
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_happy_s1
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_happy_s2
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_happy_eval
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_baseline__happy__global__reinforce__s0__clean
+    - wavlm_iemocap_baseline__happy__global__reinforce__s1__clean
+    - wavlm_iemocap_baseline__happy__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_happy_bon
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_happy_s0
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_happy_s1
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_happy_s2
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_happy_eval
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_hardened__happy__global__reinforce__s0__clean
+    - wavlm_iemocap_hardened__happy__global__reinforce__s1__clean
+    - wavlm_iemocap_hardened__happy__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H4_wavlm_happy_roundtrip
+  group: H4_wavlm_happy
+  cmds:
+  - - '{py}'
+    - scripts/hardening_roundtrip.py
+    - render
+    - --combos
+    - wavlm_iemocap_baseline:happy
+    - wavlm_iemocap_hardened:happy
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: H_wavlm_base_sad_bon
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - sad
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_sad_bon
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - sad
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_w2v2_base_angry_bon
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_w2v2_hard_angry_bon
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_base_sad_s0
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - sad
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_sad_s1
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - sad
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_sad_s2
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_baseline
+    - --target
+    - sad
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_base_sad_eval
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_baseline__sad__global__reinforce__s0__clean
+    - wavlm_iemocap_baseline__sad__global__reinforce__s1__clean
+    - wavlm_iemocap_baseline__sad__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_wavlm_hard_sad_s0
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - sad
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_sad_s1
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - sad
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_sad_s2
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wavlm_iemocap_hardened
+    - --target
+    - sad
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_wavlm_hard_sad_eval
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wavlm_iemocap_hardened__sad__global__reinforce__s0__clean
+    - wavlm_iemocap_hardened__sad__global__reinforce__s1__clean
+    - wavlm_iemocap_hardened__sad__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H5_tail_optional_wavlm_sad_roundtrip
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/hardening_roundtrip.py
+    - render
+    - --combos
+    - wavlm_iemocap_baseline:sad
+    - wavlm_iemocap_hardened:sad
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: H_w2v2_base_angry_s0
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_angry_s1
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_angry_s2
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_baseline
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_base_angry_eval
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - w2v2_iemocap_baseline__angry__global__reinforce__s0__clean
+    - w2v2_iemocap_baseline__angry__global__reinforce__s1__clean
+    - w2v2_iemocap_baseline__angry__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H_w2v2_hard_angry_s0
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_angry_s1
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_angry_s2
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - w2v2_iemocap_hardened
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: H_w2v2_hard_angry_eval
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - w2v2_iemocap_hardened__angry__global__reinforce__s0__clean
+    - w2v2_iemocap_hardened__angry__global__reinforce__s1__clean
+    - w2v2_iemocap_hardened__angry__global__reinforce__s2__clean
+    - --samples
+    - '0'
+  - *id001
+  - *id002
+  - *id003
+  - *id004
+- id: H5_tail_optional_w2v2_angry_roundtrip
+  group: H5_tail_optional
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: optional tail dropped by user (WavLM sad, wav2vec2 angry)'
+  cmds:
+  - - '{py}'
+    - scripts/hardening_roundtrip.py
+    - render
+    - --combos
+    - w2v2_iemocap_baseline:angry
+    - w2v2_iemocap_hardened:angry
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - hard_wavlm
+    - hard_w2v2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/hardening/roundtrip/shards'
+    - --logs
+    - '{results}/hardening/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{cache}/hardening/roundtrip/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper

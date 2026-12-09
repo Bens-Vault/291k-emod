@@ -1,0 +1,974 @@
+cuts:
+- bon256
+- J4
+smoke: false
+jobs:
+- id: J1_roundtrip
+  group: J1
+  cmds:
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - render
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/roundtrip/shards'
+    - --logs
+    - '{results}/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - analyze
+- id: J2_odyssey_angry_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_angry_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_angry_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_angry_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J2_odyssey_happy_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_happy_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_happy_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_happy_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__happy__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__happy__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__happy__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J2_odyssey_sad_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - sad
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_sad_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - sad
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_sad_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - sad
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_odyssey_sad_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__sad__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__sad__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__sad__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J2_w2v2_happy_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_w2v2_happy_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_w2v2_happy_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_w2v2_happy_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s0__clean
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s1__clean
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J2_audeering_angry_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_angry_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_angry_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_angry_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - audeering_msp_dim__angry__global__reinforce__s0__clean
+    - audeering_msp_dim__angry__global__reinforce__s1__clean
+    - audeering_msp_dim__angry__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J2_audeering_sad_s0
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - sad
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_sad_s1
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - sad
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_sad_s2
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - sad
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: J2_audeering_sad_eval
+  group: J2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - audeering_msp_dim__sad__global__reinforce__s0__clean
+    - audeering_msp_dim__sad__global__reinforce__s1__clean
+    - audeering_msp_dim__sad__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J3_bon
+  group: J3
+  cmds:
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - sad
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - angry
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/bon.py
+    - --reward-model
+    - audeering_msp_dim
+    - --target
+    - sad
+    - --bounds
+    - clean
+    - --ns
+    - '1'
+    - '4'
+    - '16'
+    - '64'
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J5_odyssey_angry_pen0.05_s0
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.05'
+- id: J5_odyssey_angry_pen0.05_s1
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.05'
+- id: J5_odyssey_angry_pen0.05_s2
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.05'
+- id: J5_odyssey_angry_pen0.05_eval
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean__pen0.05
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean__pen0.05
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean__pen0.05
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J5_odyssey_angry_pen0.15_s0
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.15'
+- id: J5_odyssey_angry_pen0.15_s1
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.15'
+- id: J5_odyssey_angry_pen0.15_s2
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.15'
+- id: J5_odyssey_angry_pen0.15_eval
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean__pen0.15
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean__pen0.15
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean__pen0.15
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: J5_odyssey_angry_pen0.4_s0
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.4'
+- id: J5_odyssey_angry_pen0.4_s1
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.4'
+- id: J5_odyssey_angry_pen0.4_s2
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+    - --penalty-lambda
+    - '0.4'
+- id: J5_odyssey_angry_pen0.4_eval
+  group: J5
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean__pen0.4
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean__pen0.4
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean__pen0.4
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: aggregate
+  group: final
+  cmds:
+  - - '{py}'
+    - scripts/aggregate.py

@@ -1,0 +1,36 @@
+# Every third-party package the code imports, pinned to the versions in the environment the experiments ran in
+# (Windows 11, Python 3.11.17, NVIDIA RTX 4050 Laptop GPU 6 GB, driver 610.47, CUDA 13.x).
+# torch/torchaudio come from the PyTorch CUDA 13.0 index; for CPU only, drop the +cu130 suffix and the extra index.
+--extra-index-url https://download.pytorch.org/whl/cu130
+torch==2.11.0+cu130
+torchaudio==2.11.0+cu130
+
+# models and audio
+transformers==5.20.2
+huggingface_hub==2.3.0
+safetensors==0.8.0
+speechbrain==1.1.2
+funasr==1.4.16
+faster-whisper==1.2.1
+onnx==1.23.2
+onnxruntime==1.31.0
+onnx2torch==1.5.15
+librosa==0.11.0
+soundfile==0.14.0
+praat-parselmouth==0.4.7
+pyworld==0.3.5
+
+# data and analysis
+numpy==2.4.6
+pandas==3.1.0
+pyarrow==26.0.0
+scipy==1.17.1
+tqdm==4.70.1
+pyyaml==6.0.3
+
+# figures (seaborn is checked by scripts/check_env.py)
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# tests
+pytest==9.1.1

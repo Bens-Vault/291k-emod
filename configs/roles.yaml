@@ -1,0 +1,32 @@
+# Experiment roles for recognizers defined in configs/models.yaml.
+#
+# reward_candidates: models the RL agent may optimise against (one at a time).
+# judges.primary:    independent perception judges trained on CREMA-D audio-only crowd votes.
+#                    Trained on train-split actors, so they may only score test-split actors
+#                    (enforced: restrict_to_split in models.yaml -> Recognizer.allowed_actors).
+# judges.transfer:   every reward candidate also serves as a held-out judge for the others
+#                    (reward x judge transfer matrix; a model is never its own judge).
+# excluded:          never used as reward or judge (see the emotion2vec_plus_base entry in configs/models.yaml).
+
+reward_candidates:
+  - wav2vec2_iemocap_judge
+  - emotion2vec_base_iemocap_judge
+  - odyssey_wavlm_categorical
+  - audeering_msp_dim          # dimensional only (arousal/valence/dominance); reward must use a dimension
+
+judges:
+  primary:
+    - cremad_crowd_judge_wav2vec2_base
+    - cremad_crowd_judge_emotion2vec_base
+  transfer:
+    - wav2vec2_iemocap_judge
+    - emotion2vec_base_iemocap_judge
+    - odyssey_wavlm_categorical
+    - audeering_msp_dim
+
+excluded:
+  emotion2vec_plus_base: contaminated (supervised training on CREMA-D and IEMOCAP; see configs/models.yaml)
+
+constraints:
+  judge_split: test             # agent experiments evaluate on CREMA-D test actors only
+  no_self_judging: true         # a reward model is never scored by itself in the transfer matrix

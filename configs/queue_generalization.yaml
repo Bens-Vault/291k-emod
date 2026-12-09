@@ -1,0 +1,661 @@
+cuts: []
+cancelled_groups:
+- F2_w2v2
+- G2
+- G3
+smoke: false
+jobs:
+- id: R_odyssey_rescore_tables
+  group: R
+  cmds:
+  - - '{py}'
+    - scripts/rescore_odyssey.py
+  - - '{py}'
+    - scripts/sweep_analyze.py
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - analyze
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - analyze
+    - --matched
+- id: F2_odyssey_angry_wide_s1
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_odyssey_angry_wide_s2
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_odyssey_angry_wide_eval
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: F2_w2v2_happy_wide_s0
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (w2v2/happy
+    wide bounds dropped)'
+- id: F2_w2v2_happy_wide_s1
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (w2v2/happy
+    wide bounds dropped)'
+- id: F2_w2v2_happy_wide_s2
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (w2v2/happy
+    wide bounds dropped)'
+- id: F2_w2v2_happy_wide_eval
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s0
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s1
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (w2v2/happy
+    wide bounds dropped)'
+- id: G0_iemocap_base
+  group: G0
+  cmds:
+  - - '{py}'
+    - scripts/iemocap_base.py
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/base/shards'
+    - --logs
+    - '{results}/generalization/base/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/iemocap_base/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/base/shards'
+    - --logs
+    - '{results}/generalization/base/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/iemocap_base/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: G1_zero_shot
+  group: G1
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --corpus
+    - iemocap
+    - --final-only
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean
+    - odyssey_wavlm_categorical__happy__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__happy__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__happy__global__reinforce__s2__clean
+    - odyssey_wavlm_categorical__sad__global__reinforce__s0__clean
+    - odyssey_wavlm_categorical__sad__global__reinforce__s1__clean
+    - odyssey_wavlm_categorical__sad__global__reinforce__s2__clean
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s0__clean
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s1__clean
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s2__clean
+    - audeering_msp_dim__angry__global__reinforce__s0__clean
+    - audeering_msp_dim__angry__global__reinforce__s1__clean
+    - audeering_msp_dim__angry__global__reinforce__s2__clean
+    - audeering_msp_dim__sad__global__reinforce__s0__clean
+    - audeering_msp_dim__sad__global__reinforce__s1__clean
+    - audeering_msp_dim__sad__global__reinforce__s2__clean
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: G2_odyssey_angry_s0
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_odyssey_angry_s1
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_odyssey_angry_s2
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_odyssey_angry_eval
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --corpus
+    - iemocap
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0__clean__iemocap
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1__clean__iemocap
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2__clean__iemocap
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_w2v2_happy_s0
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_w2v2_happy_s1
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_w2v2_happy_s2
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - clean
+    - --corpus
+    - iemocap
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G2_w2v2_happy_eval
+  group: G2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --corpus
+    - iemocap
+    - --runs
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s0__clean__iemocap
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s1__clean__iemocap
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s2__clean__iemocap
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval_iemocap/shards'
+    - --logs
+    - '{results}/rl/eval_iemocap/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval_iemocap/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: no further RL training (scope cut) (IEMOCAP-trained
+    RL dropped)'
+- id: G3_roundtrip_iemocap
+  group: G3
+  cmds:
+  - - '{py}'
+    - scripts/roundtrip_iemocap.py
+    - render
+    - --g1
+    - odyssey_angry
+    - odyssey_happy
+    - odyssey_sad
+    - w2v2_happy
+    - audeering_angry
+    - audeering_sad
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/roundtrip/shards'
+    - --logs
+    - '{results}/generalization/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_iemocap/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/roundtrip/shards'
+    - --logs
+    - '{results}/generalization/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_iemocap/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+  - - '{py}'
+    - scripts/roundtrip_iemocap.py
+    - analyze
+    - --g1
+    - odyssey_angry
+    - odyssey_happy
+    - odyssey_sad
+    - w2v2_happy
+    - audeering_angry
+    - audeering_sad
+  cancelled: true
+  cancel_reason: 'cancelled 2026-11-15: IEMOCAP round trips dropped together with
+    G2'
+- id: G1_roundtrip
+  group: G1
+  cmds:
+  - - '{py}'
+    - scripts/roundtrip_iemocap.py
+    - render
+    - --g1
+    - odyssey_angry
+    - odyssey_happy
+    - odyssey_sad
+    - w2v2_happy
+    - audeering_angry
+    - audeering_sad
+    - --g2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/roundtrip/shards'
+    - --logs
+    - '{results}/generalization/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_iemocap/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/generalization/roundtrip/shards'
+    - --logs
+    - '{results}/generalization/roundtrip/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_iemocap/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: aggregate_generalization
+  group: final
+  cmds:
+  - - '{py}'
+    - scripts/generalization_v2.py
+- id: W1_world_render
+  group: W
+  cmds:
+  - - '{py}'
+    - scripts/world_render.py
+    - render
+- id: W2_world_score
+  group: W
+  cmds:
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/world/shards'
+    - --logs
+    - '{results}/world/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/world/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/world/shards'
+    - --logs
+    - '{results}/world/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/world/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: W3_world_analyze
+  group: W
+  cmds:
+  - - '{py}'
+    - scripts/world_render.py
+    - analyze
+  - - '{py}'
+    - scripts/world_render.py
+    - listening

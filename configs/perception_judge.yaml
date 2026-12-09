@@ -1,0 +1,18 @@
+# CREMA-D crowd-perception judges (scripts/train_perception_judge.py).
+# Targets: audio-only crowd vote distributions restricted to {neutral, happy, angry, sad}, renormalised.
+min_vote_mass: 0.5          # drop clips where < 50% of votes fall in those four classes
+train_split: train          # CREMA-D actor splits (data_cache/splits/cremad_splits.json)
+dev_split: dev              # early stopping on dev-actor mean KL
+test_split: test
+seeds: [0, 1, 2]
+save_seed: 0
+head_types:                 # selected by mean dev KL (never by test)
+  linear: {hidden: null}
+  mlp: {hidden: 256}
+dropout: 0.2
+lr: 1.0e-3
+weight_decay: 1.0e-4
+batch_size: 64
+max_epochs: 200
+patience: 20
+ece_bins: 15

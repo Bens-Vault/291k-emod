@@ -1,0 +1,17 @@
+# Copy to configs/paths.yaml (gitignored) and set the dataset roots for your machine.
+# Relative paths resolve against the repository root. Forward slashes work on Windows.
+
+# CREMA-D root: the folder containing AudioWAV/, VideoDemographics.csv and (optionally)
+# processedResults/ or finishedResponses.csv + finishedEmoResponses.csv.
+cremad_root: /path/to/CREMA-D
+
+# IEMOCAP root: the folder containing Session1 ... Session5.
+iemocap_root: /path/to/IEMOCAP_full_release
+
+# Optional (Windows): a folder holding CUDA 12 cublas64_12.dll / cublasLt64_12.dll, so faster-whisper
+# (CTranslate2) can use the GPU when torch is a CUDA 13 build. Omit to run Whisper on the CPU.
+# cuda12_dll_dir: /path/to/cuda12/bin
+
+# Generated artifacts (both gitignored).
+data_cache: data_cache
+results: results

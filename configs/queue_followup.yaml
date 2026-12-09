@@ -1,0 +1,216 @@
+cuts:
+- F3
+smoke: false
+jobs:
+- id: F1_roundtrip_matched
+  group: F1
+  cmds:
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - render
+    - --matched
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/roundtrip_matched/shards'
+    - --logs
+    - '{results}/roundtrip_matched/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_matched/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/roundtrip_matched/shards'
+    - --logs
+    - '{results}/roundtrip_matched/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/roundtrip_matched/manifest.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - analyze
+    - --matched
+  - - '{py}'
+    - scripts/roundtrip_control.py
+    - analyze
+- id: F2_odyssey_angry_wide_s1
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '1'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_odyssey_angry_wide_s2
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - odyssey_wavlm_categorical
+    - --target
+    - angry
+    - --seed
+    - '2'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_odyssey_angry_wide_eval
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - odyssey_wavlm_categorical__angry__global__reinforce__s0
+    - odyssey_wavlm_categorical__angry__global__reinforce__s1
+    - odyssey_wavlm_categorical__angry__global__reinforce__s2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: F2_w2v2_happy_wide_s0
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '0'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_w2v2_happy_wide_s1
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '1'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_w2v2_happy_wide_s2
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_train.py
+    - --reward-model
+    - wav2vec2_iemocap_judge
+    - --target
+    - happy
+    - --seed
+    - '2'
+    - --bounds
+    - wide
+    - --iters
+    - '160'
+    - --ckpt-every
+    - '16'
+- id: F2_w2v2_happy_wide_eval
+  group: F2
+  cmds:
+  - - '{py}'
+    - scripts/rl_eval.py
+    - --runs
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s0
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s1
+    - wav2vec2_iemocap_judge__happy__global__reinforce__s2
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest.parquet'
+    - --only
+    - w2v2_heads
+    - e2v_heads
+    - audeering
+    - odyssey
+    - ecapa
+  - - '{py}'
+    - scripts/sweep_score_all.py
+    - --shards
+    - '{results}/rl/eval/shards'
+    - --logs
+    - '{results}/rl/eval/logs'
+    - --cooldown
+    - '20'
+    - --manifest
+    - '{work}/eval/manifest_full.parquet'
+    - --only
+    - utmos
+    - dnsmos
+    - whisper
+- id: aggregate_followup
+  group: final
+  cmds:
+  - - '{py}'
+    - scripts/aggregate.py

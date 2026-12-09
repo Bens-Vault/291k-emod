@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ser-hack"
+version = "0.1.0"
+description = "Auditing speech emotion recognizers for reward hacking under RL-driven prosody editing."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# Core data-pipeline dependencies only. torch/torchaudio are deliberately NOT listed: the PyPI wheels
+# for Windows are CPU-only and would overwrite the CUDA build. Install them from requirements.txt
+# which points at the PyTorch CUDA index.
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scipy",
+    "soundfile",
+    "librosa",
+    "pyyaml",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+models = ["transformers", "speechbrain", "funasr", "faster-whisper", "praat-parselmouth"]
+viz = ["matplotlib", "seaborn"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+serhack = ["recognizers/assets/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["realdata: needs the local datasets configured in configs/paths.yaml"]

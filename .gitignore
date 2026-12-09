@@ -1,0 +1,88 @@
+# --- local configuration and secrets ---
+configs/paths.yaml
+.env
+.env.*
+*.env
+*.key
+*.pem
+secrets*
+credentials*
+.huggingface/
+hf_token*
+
+# --- datasets (never commit corpus files) ---
+/data/
+/datasets/
+/corpora/
+CREMA-D*/
+crema-d*/
+IEMOCAP*/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# --- audio ---
+*.wav
+*.WAV
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.m4a
+*.aac
+*.flv
+*.mp4
+
+# --- generated data, caches and raw outputs ---
+data_cache/
+results/
+figs/
+*.parquet
+*.npy
+*.npz
+*.log
+*.lock
+# listening-test answer key (holds local absolute paths)
+KEY_DO_NOT_OPEN.json
+
+# --- model weights and checkpoints ---
+checkpoints/
+/models/
+pretrained_models/
+hf_cache/
+.cache/
+modelscope/
+wandb/
+runs/
+lightning_logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.pkl
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# git cannot ignore by size: the public copy was checked for files over 50 MB before committing (none).

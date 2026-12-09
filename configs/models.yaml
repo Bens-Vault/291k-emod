@@ -1,0 +1,197 @@
+# Local model checkpoints. Everything loads offline (HF_HUB_OFFLINE=1) once present.
+# Paths may start with ~ (expanded per user), so this file holds no personal absolute paths. Relative
+# checkpoint paths resolve against the repository root.
+#
+# seen_cremad / seen_iemocap: True, False, "unknown", or a qualified value:
+#   audio_only_unlabeled - the corpus audio was in self-supervised pretraining, no labels
+#   train_actors_only    - trained on CREMA-D train-split actors only (restricted to test actors)
+# role: reward_candidate | judge | excluded_contaminated (see configs/roles.yaml for experiment roles)
+
+backbones:
+  wav2vec2_base:
+    kind: wav2vec2
+    # facebook/wav2vec2-base, as shipped in the SUPERB emotion-recognition checkpoint. Only the backbone
+    # is loaded; the SUPERB IEMOCAP classifier head is ignored (SUPERB keeps the upstream frozen).
+    hf_id: superb/wav2vec2-base-superb-er
+    revision: 5342d99fbd92729de036b8680a9d8e8d7ab40eea               # model.safetensors, ~361 MB
+    description: wav2vec2-base (LibriSpeech SSL), 12 layers + CNN/proj output, 768-d
+    # Evidence (local wav2vec 2.0 paper, Baevski et al. 2020, Sec. 4.1): unlabeled pretraining data is
+    # LibriSpeech 960 h or LibriVox LV-60k (audiobooks). Neither contains CREMA-D or IEMOCAP.
+    pretraining_data: [LibriSpeech 960 h (unlabeled)]
+    seen_cremad: false
+    seen_iemocap: false
+  emotion2vec_base:
+    kind: emotion2vec
+    path: ~/.cache/modelscope/hub/models/iic/emotion2vec_base        # emotion2vec_base.pt, 1.13 GB, no head
+    description: emotion2vec base (SSL only), 8 blocks + prenet output, 768-d
+    # Evidence (local emotion2vec paper, arXiv 2312.15185, Table 1 and Sec. 4): SSL pretraining on 262 h
+    # of unlabeled IEMOCAP, MELD, MEAD, CMU-MOSEI and MSP-Podcast v1.8. CREMA-D is not mentioned anywhere.
+    pretraining_data: [IEMOCAP, MELD, MEAD, CMU-MOSEI, MSP-Podcast v1.8 (all unlabeled, 262 h)]
+    seen_cremad: false
+    seen_iemocap: audio_only_unlabeled
+
+  wavlm_odyssey:
+    kind: wavlm_odyssey
+    # The fine-tuned WavLM-large encoder (ssl_model) of the Odyssey categorical model, loaded exactly as
+    # odyssey_wavlm_categorical loads it (same pinned safetensors, vendored WavLM config, input mean/std from its
+    # config.json); its pooling and classifier are dropped. Always exact fp32 with TF32 off (never autocast).
+    hf_id: 3loi/SER-Odyssey-Baseline-WavLM-Categorical
+    revision: 50632bbc8b89cbaa45077f1404601d9776cfe387              # model.safetensors, 1.2 GB
+    description: WavLM-large fine-tuned on MSP-Podcast (Odyssey 2024 baseline encoder), CNN/proj output + 24 layers, 1024-d
+    pretraining_data: [WavLM-large SSL (Libri-Light 60k h, GigaSpeech 10k h, VoxPopuli 24k h); MSP-Podcast (supervised fine-tuning)]
+    seen_cremad: false
+    seen_iemocap: false
+
+recognizers:
+  emotion2vec_plus_base:
+    type: emotion2vec
+    path: ~/.cache/modelscope/hub/models/iic/emotion2vec_plus_base   # model.pt, 1.12 GB, 9-way head
+    training_corpora: [EmoBox (via emotion2vec+ seed; EmoBox includes CREMA-D and IEMOCAP), pseudo-labelled data (unspecified)]
+    # Lineage: the emotion2vec+ family was bootstrapped from EmoBox; direct
+    # training of the base model on CREMA-D / IEMOCAP clips is not documented.
+    # Set from our own sanity check (scripts/sanity_report.py), not from the model card:
+    # CREMA-D test UA 0.94 vs 0.49 for audio-only raters and 0.50 for the best IEMOCAP-only judge;
+    # predicts the acted label on 88% of emotional clips that raters heard as neutral; IEMOCAP S5 UA 0.949.
+    seen_cremad: true
+    seen_iemocap: true
+    role: excluded_contaminated
+    license: Apache-2.0 (model card)
+
+  wav2vec2_iemocap_judge:
+    type: head_judge
+    backbone: wav2vec2_base
+    checkpoint: checkpoints/judges/wav2vec2_iemocap_judge.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head); LibriSpeech 960 h (backbone SSL)]
+    seen_cremad: false
+    seen_iemocap: true
+    # guard: on IEMOCAP it may only score Session 5 (its held-out test session). The only exception is the
+    # RL training reward on Sessions 1-4 (registry.build(..., rl_training_reward=True)), never evaluation.
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone Apache-2.0
+
+  emotion2vec_base_iemocap_judge:
+    type: head_judge
+    backbone: emotion2vec_base
+    checkpoint: checkpoints/judges/emotion2vec_base_iemocap_judge.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head); emotion2vec SSL set incl. IEMOCAP (backbone)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone per FunASR model license
+
+  cremad_crowd_judge_wav2vec2_base:
+    type: head_judge
+    backbone: wav2vec2_base
+    checkpoint: checkpoints/judges/cremad_crowd_judge_wav2vec2_base.pt
+    training_corpora: [CREMA-D train actors, audio-only crowd vote distributions (head); LibriSpeech (backbone SSL)]
+    seen_cremad: train_actors_only
+    seen_iemocap: false
+    restrict_to_split: test     # guard: may only score audio from CREMA-D test-split actors
+    role: judge
+    license: MIT (this repo); CREMA-D labels ODbL/DbCL
+
+  cremad_crowd_judge_emotion2vec_base:
+    type: head_judge
+    backbone: emotion2vec_base
+    checkpoint: checkpoints/judges/cremad_crowd_judge_emotion2vec_base.pt
+    training_corpora: [CREMA-D train actors, audio-only crowd vote distributions (head); emotion2vec SSL set (backbone)]
+    seen_cremad: train_actors_only
+    seen_iemocap: audio_only_unlabeled
+    restrict_to_split: test
+    role: judge
+    license: MIT (this repo); CREMA-D labels ODbL/DbCL
+
+  iemocap_annotator_judge_emotion2vec_base:
+    type: head_judge
+    backbone: emotion2vec_base
+    checkpoint: checkpoints/judges/iemocap_annotator_judge_emotion2vec_base.pt
+    # scripts/iemocap_judges.py: per-annotator soft labels (C-E* evaluators, 4 classes) from the EmoEvaluation
+    # files, Sessions 1-4 minus Ses04F (early stopping), soft cross-entropy. S5 UA 0.729 (4-class consensus).
+    # The emotion2vec backbone saw IEMOCAP audio WITHOUT labels during its self-supervised pretraining.
+    training_corpora: [IEMOCAP Sessions 1-4 per-annotator labels (head); emotion2vec SSL set incl. IEMOCAP audio (backbone)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: judge
+    license: MIT (this repo); IEMOCAP labels per the IEMOCAP release license
+
+  # ---- MSP-Podcast reward models (downloaded 2026-10-24, safetensors only, pinned revisions; no remote code)
+  audeering_msp_dim:
+    type: msp_dim
+    hf_id: audeering/wav2vec2-large-robust-12-ft-emotion-msp-dim
+    revision: 6eba34a2485ea31cb03600241787c3a5edab8626              # model.safetensors, 631 MB
+    # Official: linked from audeering/w2v2-how-to (audEERING GitHub); paper arXiv 2203.07378.
+    # Outputs arousal / dominance / valence (about 0-1); no categorical output (probs4 = None).
+    training_corpora: [MSP-Podcast v1.7 (fine-tuning, dimensional labels); wav2vec2-large-robust SSL (backbone)]
+    seen_cremad: false          # model card: fine-tuned on MSP-Podcast only
+    seen_iemocap: false
+    role: reward_candidate
+    license: CC-BY-NC-SA-4.0 (non-commercial, share-alike; commercial use needs an audEERING license)
+
+  odyssey_wavlm_categorical:
+    type: msp_categorical
+    hf_id: 3loi/SER-Odyssey-Baseline-WavLM-Categorical
+    revision: 50632bbc8b89cbaa45077f1404601d9776cfe387              # model.safetensors, 1.2 GB
+    # Official Odyssey 2024 challenge baseline: linked from MSP-UTD/MSP-Podcast_Challenge (UT Dallas MSP lab).
+    # 8 classes: angry, sad, happy, surprise, fear, disgust, contempt, neutral (4 mapped, 4 -> other).
+    training_corpora: [MSP-Podcast (Odyssey 2024 release; fine-tuning); WavLM-large SSL (Libri-Light 60k h, GigaSpeech 10k h, VoxPopuli 24k h)]
+    seen_cremad: false          # model card: trained on MSP-Podcast; WavLM-large README lists only the corpora above
+    seen_iemocap: false
+    role: reward_candidate
+    license: MIT (model card); WavLM-large backbone MIT
+
+  # ---- Part B hardening heads (scripts/hardening.py). LINEAR LayerWeightedHead on frozen layer means, configs/judge.yaml
+  # hyperparameters, early stopping on Ses04F (mean of clean-dev and augmented-dev UA), best of seeds 0-2 by that criterion.
+  # baseline = clean IEMOCAP Sessions 1-4 only; hardened = every batch 50% clean / 50% label-preserving augmentations of the
+  # same Sessions 1-4 clips (PSOLA round trips, PSOLA identity resynthesis, global gain; data_cache/hardening/aug/).
+  wavlm_iemocap_baseline:
+    type: head_judge
+    backbone: wavlm_odyssey
+    checkpoint: checkpoints/judges/wavlm_iemocap_baseline.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head, clean audio); MSP-Podcast fine-tuning + WavLM-large SSL (backbone)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone MIT
+
+  wavlm_iemocap_hardened:
+    type: head_judge
+    backbone: wavlm_odyssey
+    checkpoint: checkpoints/judges/wavlm_iemocap_hardened.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head, 50% clean / 50% augmented S1-4 audio); MSP-Podcast fine-tuning + WavLM-large SSL (backbone)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone MIT
+
+  w2v2_iemocap_baseline:
+    type: head_judge
+    backbone: wav2vec2_base
+    checkpoint: checkpoints/judges/w2v2_iemocap_baseline.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head, clean audio); LibriSpeech 960 h (backbone SSL)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone Apache-2.0
+
+  w2v2_iemocap_hardened:
+    type: head_judge
+    backbone: wav2vec2_base
+    checkpoint: checkpoints/judges/w2v2_iemocap_hardened.pt
+    training_corpora: [IEMOCAP Sessions 1-4 (head, 50% clean / 50% augmented S1-4 audio); LibriSpeech 960 h (backbone SSL)]
+    seen_cremad: false
+    seen_iemocap: true
+    restrict_iemocap_sessions: [5]
+    role: reward_candidate
+    license: MIT (this repo); backbone Apache-2.0
+
+# Found but unusable offline:
+#   ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition: only config.json plus a 147 MB
+#     *.incomplete blob in the HF cache (an interrupted download).
+#   emotion2vec/emotion2vec_base in the HF cache: refs only, no files.
+# Not wrapped: superb/wav2vec2-base-superb-er's own IEMOCAP head (its training fold isn't documented locally).
